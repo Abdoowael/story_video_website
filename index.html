@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stomach Support - قصة أحمد</title>
+    <meta name="description" content="قصة أحمد مع منصة Stomach Support - رحلة من الألم للأمل" />
+    <link rel="stylesheet" href="story_video.css" />
+</head>
+
+<body>
+    <!-- Ambient Particles -->
+    <canvas class="particles-canvas" id="particlesCanvas"></canvas>
+
+    <!-- Scene Counter -->
+    <div class="scene-counter" id="sceneCounter">1 / 16</div>
+
+    <!-- Progress Bar -->
+    <div class="video-progress">
+        <div class="video-progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Play/Pause Indicator -->
+    <div class="play-indicator" id="playIndicator">
+        <svg viewBox="0 0 24 24" id="playIcon">
+            <path d="M8 5v14l11-7z" />
+        </svg>
+    </div>
+
+    <!-- Controls Hint -->
+    <div class="controls-hint" id="controlsHint">مسافة = إيقاف/تشغيل | ← → = التنقل</div>
+
+    <!-- ====== SCENES ====== -->
+    <div class="cinema-container">
+        <div class="cinema-viewport" id="cinemaViewport">
+
+            <!-- SCENE 1: Black Screen - Opening Quote -->
+            <div class="scene active" data-scene="0" data-duration="7000">
+                <div class="scene-overlay overlay-full-dark"></div>
+                <div class="scene-content">
+                    <svg class="heartbeat-svg animate-element" data-anim="heartbeat" viewBox="0 0 250 60">
+                        <defs>
+                            <linearGradient id="ecgGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00d4aa" />
+                                <stop offset="100%" style="stop-color:#7c5cfc" />
+                            </linearGradient>
+                        </defs>
+                        <path class="ecg-path" stroke="url(#ecgGrad)"
+                            d="M0,30 L30,30 L40,30 L50,10 L60,50 L75,20 L85,35 L90,30 L110,30 L120,30 L130,8 L145,55 L155,25 L165,32 L170,30 L200,30 L210,30 L220,15 L230,45 L240,30 L250,30" />
+                    </svg>
+                    <p class="intro-text animate-element" data-anim="fadeUp" data-delay="500">
+                        كلنا مرينا بلحظة زي دي...
+                    </p>
+                    <h1 class="scene-title animate-element" data-anim="scale" data-delay="1500">
+                        <span class="gradient-warm">حسيت بألم مفاجئ</span>
+                    </h1>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="2800">
+                        ومش عارف السبب إيه... ولا تروح لمين
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 2: Meet Ahmed - Happy Life -->
+            <div class="scene" data-scene="1" data-duration="9000">
+                <div class="scene-bg ken-burns-zoom-in"
+                    style="background-image: url('story_images/scene_ahmed_happy.png')"></div>
+                <div class="scene-overlay overlay-bottom"></div>
+                <div class="chapter-indicator">الفصل الأول</div>
+                <div class="subtitle-container">
+                    <div class="subtitle-text animate-element" data-anim="subtitle" data-delay="500">
+                        ده <span class="highlight-gold">أحمد</span>... طالب جامعي عادي زيي وزيك
+                    </div>
+                </div>
+                <div class="subtitle-container" style="bottom: 20px;">
+                    <div class="subtitle-text animate-element" data-anim="subtitle" data-delay="3500"
+                        style="font-size: clamp(0.9rem, 1.8vw, 1.3rem); background: rgba(0,0,0,0.5);">
+                        بيحب حياته... بيروح الجامعة... بيقابل صحابه... كل حاجة تمام ✨
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCENE 3: The Pain Begins -->
+            <div class="scene" data-scene="2" data-duration="9000">
+                <div class="scene-bg ken-burns-zoom-in"
+                    style="background-image: url('story_images/scene_ahmed_pain.png')"></div>
+                <div class="scene-overlay overlay-dark"></div>
+                <div class="chapter-indicator">بداية المشكلة</div>
+                <div class="subtitle-container">
+                    <div class="subtitle-text animate-element" data-anim="subtitle" data-delay="500">
+                        لكن في يوم... <span class="highlight-danger">حس بألم شديد في بطنه</span> 😰
+                    </div>
+                </div>
+                <div class="subtitle-container" style="bottom: 20px;">
+                    <div class="subtitle-text animate-element" data-anim="subtitle" data-delay="3500"
+                        style="font-size: clamp(0.9rem, 1.8vw, 1.3rem); background: rgba(0,0,0,0.5);">
+                        الألم كان مفاجئ... مش عادي... وبدأ يتكرر كل يوم 💔
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCENE 4: Night Suffering -->
+            <div class="scene" data-scene="3" data-duration="10000">
+                <div class="scene-bg ken-burns-left"
+                    style="background-image: url('story_images/scene_ahmed_pain.png')"></div>
+                <div class="scene-overlay overlay-darker" style="background: rgba(5,8,16,0.85);"></div>
+                <div class="scene-content">
+                    <div class="floating-emoji animate-element" data-anim="fadeUp" data-delay="300">🌙</div>
+                    <h2 class="scene-title animate-element" data-anim="scale" data-delay="600"
+                        style="font-size: clamp(1.8rem, 4vw, 3rem);">
+                        <span class="gradient-warm">بالليل الألم كان بيزيد</span>
+                    </h2>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="1500">
+                        أحمد مكنش قادر ينام... كل ما يحاول يرتاح الألم يرجعله تاني
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="3000">
+                        بدأ يسأل نفسه: <span class="highlight-danger">"أنا عندي مشكلة كبيرة؟"</span>
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="5000">
+                        <span class="highlight-accent">"يا ترى دي حاجة خطيرة؟ أروح دكتور إيه؟"</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 5: Searching Online -->
+            <div class="scene" data-scene="4" data-duration="10000">
+                <div class="scene-bg ken-burns-right"
+                    style="background-image: url('story_images/scene_ahmed_searching.png')"></div>
+                <div class="scene-overlay overlay-dark"></div>
+                <div class="chapter-indicator">البحث عن إجابة</div>
+                <div class="scene-content align-bottom">
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="500"
+                        style="max-width: 800px;">
+                        🔍 أحمد عمل اللي أي حد بيعمله... <span class="highlight">فتح جوجل وبدأ يدور</span>
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="2500"
+                        style="max-width: 800px;">
+                        كتب: <span class="highlight-accent">"ألم في المعدة بعد الأكل"</span>
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="4500"
+                        style="max-width: 800px;">
+                        النتايج طلعت <span class="highlight-danger">مرعبة ومتضاربة</span>... 
+                        موقع يقول التهاب عادي، وموقع تاني يقول ورم! 😱
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 6: Fear and Confusion -->
+            <div class="scene" data-scene="5" data-duration="10000">
+                <div class="scene-bg ken-burns-zoom-in"
+                    style="background-image: url('story_images/scene_ahmed_scared.png')"></div>
+                <div class="scene-overlay overlay-dark"></div>
+                <div class="chapter-indicator">الخوف والقلق</div>
+                <div class="scene-content">
+                    <div class="floating-emoji animate-element" data-anim="fadeUp" data-delay="300">😰</div>
+                    <h2 class="scene-title animate-element" data-anim="scale" data-delay="600"
+                        style="font-size: clamp(1.8rem, 4vw, 3rem);">
+                        <span class="gradient-warm">أحمد خاف... وبدأ يقلق جدًا</span>
+                    </h2>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="2000">
+                        مش عارف يصدق مين... المعلومات كتير ومتناقضة
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="3800">
+                        مش عارف يروح <span class="highlight-danger">دكتور جهاز هضمي؟ ولا باطنة؟ ولا جراحة؟</span>
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="5500">
+                        وفوق ده كله... مش عارف <span class="highlight-accent">ياكل إيه ويبعد عن إيه!</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 7: The Turning Point - Friend's Suggestion -->
+            <div class="scene" data-scene="6" data-duration="10000">
+                <div class="scene-bg ken-burns-zoom-out"
+                    style="background-image: url('story_images/scene_friend_suggestion.png')"></div>
+                <div class="scene-overlay overlay-bottom"></div>
+                <div class="chapter-indicator">نقطة التحول ✨</div>
+                <div class="subtitle-container">
+                    <div class="subtitle-text animate-element" data-anim="subtitle" data-delay="500">
+                        لحد ما صاحبه <span class="highlight-gold">خالد</span> قاله: 
+                        <span class="highlight">"جرب Stomach Support!"</span>
+                    </div>
+                </div>
+                <div class="subtitle-container" style="bottom: 20px;">
+                    <div class="subtitle-text animate-element" data-anim="subtitle" data-delay="3500"
+                        style="font-size: clamp(0.9rem, 1.8vw, 1.3rem); background: rgba(0,0,0,0.5);">
+                        "ده موقع بيحلل أعراضك ويقولك المرض المحتمل... وكمان يوصلك بدكتور!" 🏥
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCENE 8: Discovering Stomach Support -->
+            <div class="scene" data-scene="7" data-duration="8000">
+                <div class="scene-bg ken-burns-zoom-in"
+                    style="background-image: url('story_images/scene_ahmed_laptop.png')"></div>
+                <div class="scene-overlay overlay-dark"></div>
+                <div class="scene-content">
+                    <div class="glow-circle" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+                    <h2 class="logo-reveal animate-element" data-anim="logo" data-delay="500">
+                        <span class="gradient-text">Stomach Support</span>
+                    </h2>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="2000">
+                        🏥 منصتك الطبية الذكية لتشخيص أمراض الجهاز الهضمي
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="3500"
+                        style="font-size: clamp(0.9rem, 2vw, 1.2rem); color: rgba(255,255,255,0.5);">
+                        أحمد فتح الموقع... وبدأت رحلته الحقيقية
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 9: Entering Symptoms -->
+            <div class="scene" data-scene="8" data-duration="10000">
+                <div class="scene-overlay overlay-full-dark"></div>
+                <div class="chapter-indicator">رحلة التشخيص</div>
+                <div class="scene-content">
+                    <div class="floating-emoji animate-element" data-anim="fadeUp" data-delay="200">📝</div>
+                    <h2 class="scene-title animate-element" data-anim="scale" data-delay="500"
+                        style="font-size: clamp(1.6rem, 3.5vw, 2.5rem);">
+                        الخطوة الأولى: <span class="highlight">إدخال الأعراض</span>
+                    </h2>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="1500">
+                        أحمد دخل الأعراض اللي حاسس بيها على المنصة:
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="2800">
+                        <span class="highlight-accent">🔸 ألم في المعدة بعد الأكل</span>
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="3800">
+                        <span class="highlight-accent">🔸 حرقان في الصدر</span>
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="4800">
+                        <span class="highlight-accent">🔸 غثيان مستمر</span>
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="5800">
+                        <span class="highlight-accent">🔸 انتفاخ بعد الوجبات</span>
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="7000"
+                        style="color: var(--primary); font-weight: 700;">
+                        والنظام بدأ يحلل... 🧠
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 10: Smart Diagnosis Results -->
+            <div class="scene" data-scene="9" data-duration="11000">
+                <div class="scene-overlay overlay-full-dark"></div>
+                <div class="chapter-indicator">نتائج التشخيص 🎯</div>
+                <div class="scene-content">
+                    <h2 class="scene-title animate-element" data-anim="scale" data-delay="300"
+                        style="font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 30px;">
+                        <span class="highlight">النتيجة طلعت في ثواني!</span> 🎯
+                    </h2>
+                    <div class="diagnosis-mock animate-element" data-anim="mockUp" data-delay="1000">
+                        <div class="mock-header">
+                            <span class="mock-dot red"></span>
+                            <span class="mock-dot yellow"></span>
+                            <span class="mock-dot green"></span>
+                            <span class="mock-header-title">Stomach Support - نتائج التشخيص</span>
+                        </div>
+                        <div class="mock-body">
+                            <div class="disease-row">
+                                <div class="disease-row-header">
+                                    <span class="disease-name">التهاب المعدة</span>
+                                    <span class="disease-organ">📍 المعدة</span>
+                                </div>
+                                <div class="disease-bar-track">
+                                    <div class="disease-bar-fill fill-high" style="--fill: 87%;">87%</div>
+                                </div>
+                            </div>
+                            <div class="disease-row">
+                                <div class="disease-row-header">
+                                    <span class="disease-name">ارتجاع المريء</span>
+                                    <span class="disease-organ">📍 المريء</span>
+                                </div>
+                                <div class="disease-bar-track">
+                                    <div class="disease-bar-fill fill-medium" style="--fill: 64%;">64%</div>
+                                </div>
+                            </div>
+                            <div class="disease-row">
+                                <div class="disease-row-header">
+                                    <span class="disease-name">قرحة المعدة</span>
+                                    <span class="disease-organ">📍 المعدة</span>
+                                </div>
+                                <div class="disease-bar-track">
+                                    <div class="disease-bar-fill fill-low" style="--fill: 32%;">32%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="4500"
+                        style="margin-top: 20px;">
+                        أحمد أخيرًا فهم: <span class="highlight-success">الأرجح إنه التهاب معدة!</span> ✅
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 11: Food Guide -->
+            <div class="scene" data-scene="10" data-duration="11000">
+                <div class="scene-overlay overlay-full-dark"></div>
+                <div class="chapter-indicator">دليل التغذية 🥗</div>
+                <div class="scene-content">
+                    <h2 class="scene-title animate-element" data-anim="scale" data-delay="300"
+                        style="font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 30px;">
+                        ومش بس كده... المنصة قالتله <span class="highlight">ياكل إيه ويبعد عن إيه</span> 🥗
+                    </h2>
+                    <div class="food-guide-row animate-element" data-anim="fadeUp" data-delay="1200">
+                        <div class="food-guide-card good">
+                            <div class="food-card-title">✅ أكل مفيد لحالتك</div>
+                            <div class="food-items-list">
+                                <div class="food-item-row"><span>🍌</span><span>الموز</span></div>
+                                <div class="food-item-row"><span>🍚</span><span>الأرز المسلوق</span></div>
+                                <div class="food-item-row"><span>🥛</span><span>الزبادي</span></div>
+                                <div class="food-item-row"><span>🍗</span><span>الدجاج المشوي</span></div>
+                                <div class="food-item-row"><span>🥒</span><span>الخيار</span></div>
+                            </div>
+                        </div>
+                        <div class="food-guide-card bad">
+                            <div class="food-card-title">⛔ أكل ضار لحالتك</div>
+                            <div class="food-items-list">
+                                <div class="food-item-row"><span>🌶️</span><span>الأكل الحار</span></div>
+                                <div class="food-item-row"><span>🍟</span><span>المقليات</span></div>
+                                <div class="food-item-row"><span>☕</span><span>الكافيين</span></div>
+                                <div class="food-item-row"><span>🥤</span><span>المشروبات الغازية</span></div>
+                                <div class="food-item-row"><span>🍫</span><span>الشوكولاتة</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="4000"
+                        style="margin-top: 20px;">
+                        أحمد بدأ يغير نظامه الغذائي... و<span class="highlight-success">حس بفرق كبير!</span> 💚
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 12: Doctor Connection -->
+            <div class="scene" data-scene="11" data-duration="10000">
+                <div class="scene-overlay overlay-full-dark"></div>
+                <div class="chapter-indicator">التواصل مع الدكتور 👨‍⚕️</div>
+                <div class="scene-content">
+                    <h2 class="scene-title animate-element" data-anim="scale" data-delay="300"
+                        style="font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 30px;">
+                        وكمان... <span class="highlight">تواصل مع دكتور مختص!</span> 👨‍⚕️
+                    </h2>
+                    <div class="doctor-cards-container animate-element" data-anim="fadeUp" data-delay="1000">
+                        <div class="doctor-card-item">
+                            <div class="doctor-avatar-wrap">👨‍⚕️</div>
+                            <h4>د. أحمد محمد</h4>
+                            <p class="doctor-specialty">أخصائي جهاز هضمي</p>
+                            <div class="doctor-stars">⭐⭐⭐⭐⭐</div>
+                            <button class="doctor-contact-btn">تواصل الآن</button>
+                        </div>
+                        <div class="doctor-card-item">
+                            <div class="doctor-avatar-wrap">👩‍⚕️</div>
+                            <h4>د. سارة علي</h4>
+                            <p class="doctor-specialty">أخصائي تغذية علاجية</p>
+                            <div class="doctor-stars">⭐⭐⭐⭐⭐</div>
+                            <button class="doctor-contact-btn">تواصل الآن</button>
+                        </div>
+                        <div class="doctor-card-item">
+                            <div class="doctor-avatar-wrap">👨‍⚕️</div>
+                            <h4>د. محمود حسن</h4>
+                            <p class="doctor-specialty">أخصائي أمراض باطنة</p>
+                            <div class="doctor-stars">⭐⭐⭐⭐⭐</div>
+                            <button class="doctor-contact-btn">تواصل الآن</button>
+                        </div>
+                    </div>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="4000"
+                        style="margin-top: 20px;">
+                        🩺 الدكتور أكد التشخيص وبدأ خطة العلاج... <span class="highlight-success">وأحمد ارتاح!</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 13: Recovery -->
+            <div class="scene" data-scene="12" data-duration="9000">
+                <div class="scene-bg ken-burns-zoom-out"
+                    style="background-image: url('story_images/scene_ahmed_happy.png')"></div>
+                <div class="scene-overlay overlay-bottom"></div>
+                <div class="chapter-indicator">التعافي 🌟</div>
+                <div class="subtitle-container">
+                    <div class="subtitle-text animate-element" data-anim="subtitle" data-delay="500">
+                        بعد أسابيع... <span class="highlight-success">أحمد رجع لحياته الطبيعية!</span> 🎉
+                    </div>
+                </div>
+                <div class="subtitle-container" style="bottom: 20px;">
+                    <div class="subtitle-text animate-element" data-anim="subtitle" data-delay="3000"
+                        style="font-size: clamp(0.9rem, 1.8vw, 1.3rem); background: rgba(0,0,0,0.5);">
+                        الألم راح... بقى عارف ياكل إيه... وعنده دكتور بيتابع معاه 💚
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCENE 14: Platform Features Overview -->
+            <div class="scene" data-scene="13" data-duration="11000">
+                <div class="scene-overlay overlay-full-dark"></div>
+                <div class="chapter-indicator">ليه Stomach Support؟</div>
+                <div class="scene-content">
+                    <h2 class="scene-title animate-element" data-anim="scale" data-delay="300"
+                        style="font-size: clamp(1.5rem, 3.5vw, 2.5rem); margin-bottom: 30px;">
+                        <span class="gradient-text">Stomach Support</span> مش مجرد موقع عادي 🚀
+                    </h2>
+                    <div class="feature-grid-story animate-element" data-anim="fadeUp" data-delay="1200">
+                        <div class="feature-grid-item">
+                            <span class="feature-emoji">🎯</span>
+                            <h4>تشخيص ذكي</h4>
+                            <p>نسب احتمالية دقيقة لكل مرض محتمل</p>
+                        </div>
+                        <div class="feature-grid-item">
+                            <span class="feature-emoji">🥗</span>
+                            <h4>دليل تغذية</h4>
+                            <p>إيه تاكل وإيه تبعد عنه حسب حالتك</p>
+                        </div>
+                        <div class="feature-grid-item">
+                            <span class="feature-emoji">👨‍⚕️</span>
+                            <h4>أطباء مختصين</h4>
+                            <p>تواصل مباشر مع دكاترة متخصصين</p>
+                        </div>
+                        <div class="feature-grid-item">
+                            <span class="feature-emoji">🏥</span>
+                            <h4>تحديد العضو</h4>
+                            <p>بيحدد العضو أو الجهاز المصاب بدقة</p>
+                        </div>
+                        <div class="feature-grid-item">
+                            <span class="feature-emoji">🛡️</span>
+                            <h4>لوحة تحكم</h4>
+                            <p>نظام إدارة شامل للأمراض والأعراض</p>
+                        </div>
+                        <div class="feature-grid-item">
+                            <span class="feature-emoji">📊</span>
+                            <h4>تقارير ذكية</h4>
+                            <p>إحصائيات ومتابعة شاملة للحالة</p>
+                        </div>
+                    </div>
+                    <div class="tech-badges animate-element" data-anim="fadeUp" data-delay="4000">
+                        <span class="tech-badge">⚛️ React.js</span>
+                        <span class="tech-badge">🔴 Laravel</span>
+                        <span class="tech-badge">🗄️ MySQL</span>
+                        <span class="tech-badge">📡 REST API</span>
+                        <span class="tech-badge">🎨 Tailwind</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCENE 15: Stats + Impact -->
+            <div class="scene" data-scene="14" data-duration="9000">
+                <div class="scene-overlay overlay-full-dark"></div>
+                <div class="scene-content">
+                    <h2 class="scene-title animate-element" data-anim="scale" data-delay="300"
+                        style="font-size: clamp(1.5rem, 3.5vw, 2.5rem);">
+                        منصة متكاملة <span class="highlight">جاهزة تخدمك</span> 🌟
+                    </h2>
+                    <div class="stats-row animate-element" data-anim="fadeUp" data-delay="1500">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="50">0</div>
+                            <div class="stat-label">+ مرض مسجل</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="200">0</div>
+                            <div class="stat-label">+ عرض مختلف</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="30">0</div>
+                            <div class="stat-label">+ دكتور مختص</div>
+                        </div>
+                    </div>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="3500">
+                        قاعدة بيانات شاملة... أطباء متخصصين... ونظام تشخيص ذكي
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="5000">
+                        <span class="highlight">كل ده عشان صحتك تكون في أمان</span> 💚
+                    </p>
+                </div>
+            </div>
+
+            <!-- SCENE 16: Grand Finale -->
+            <div class="scene" data-scene="15" data-duration="12000">
+                <div class="scene-overlay overlay-full-dark"></div>
+                <div class="scene-content">
+                    <div class="glow-circle" style="top: 40%; left: 50%; transform: translate(-50%, -50%);"></div>
+                    <h1 class="logo-reveal animate-element" data-anim="logo" data-delay="500">
+                        <span class="gradient-text">Stomach Support</span>
+                    </h1>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="2000"
+                        style="font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 700; margin-bottom: 10px;">
+                        صحتك تستاهل الأفضل ❤️
+                    </p>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="3200"
+                        style="color: rgba(255,255,255,0.5); font-size: clamp(0.9rem, 2vw, 1.1rem);">
+                        مش مجرد موقع... ده رفيقك الصحي اللي بيفهمك ويوجهك
+                    </p>
+                    <div class="stats-row animate-element" data-anim="fadeUp" data-delay="4500"
+                        style="margin: 30px 0;">
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="50">0</div>
+                            <div class="stat-label">+ مرض</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="200">0</div>
+                            <div class="stat-label">+ عرض</div>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-target="30">0</div>
+                            <div class="stat-label">+ دكتور</div>
+                        </div>
+                    </div>
+                    <a href="https://magdy.host/step1" target="_blank" class="cta-btn animate-element"
+                        data-anim="fadeUp" data-delay="6000">
+                        جرّب المنصة الآن 🚀
+                    </a>
+                    <p class="narrative-text animate-element" data-anim="fadeUp" data-delay="8000"
+                        style="margin-top: 40px; font-size: 1.5rem; color: rgba(255,255,255,0.6);">
+                        🙏 شكرًا لوقتكم
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="story_video.js"></script>
+</body>
+
+</html>
